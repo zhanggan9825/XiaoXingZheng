@@ -1,0 +1,69 @@
+<view class="page">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <view class="top-bar-inner">
+      <navigator open-type="navigateBack" class="back-btn">‹ 返回</navigator>
+      <text class="page-title">加班统计</text>
+      <view class="top-actions">
+        <view class="top-btn" bindtap="shareReport">分享</view>
+        <navigator url="/pages/export/export" class="top-btn">导出</navigator>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心指标卡片 -->
+  <view class="stats-cards">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.totalOvertime}}h</text>
+      <text class="stat-label">总加班</text>
+      <text class="stat-desc">{{rangeLabel}}累计</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.avgOvertime}}h</text>
+      <text class="stat-label">日均</text>
+      <text class="stat-desc">{{rangeLabel}}平均</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.longestValue}}h</text>
+      <text class="stat-label">最长单日</text>
+      <text class="stat-desc">{{stats.longestDate}}</text>
+    </view>
+  </view>
+
+  <!-- 周期切换 -->
+  <view class="period-tabs">
+    <view class="period-tab {{period == 'week' ? 'active' : ''}}" bindtap="switchPeriod" data-period="week">周</view>
+    <view class="period-tab {{period == 'month' ? 'active' : ''}}" bindtap="switchPeriod" data-period="month">月</view>
+    <view class="period-tab {{period == 'custom' ? 'active' : ''}}" bindtap="customPeriod">自定义 ▼</view>
+  </view>
+
+  <!-- 柱状图 -->
+  <view class="chart-card">
+    <bar-chart
+      dataSet="{{chartData}}"
+      maxHeight="{{chartMaxHeight}}"
+      yMax="{{chartYMax}}"
+      unit="h"
+      noData="{{noData}}"
+    />
+  </view>
+
+  <!-- 明细列表 -->
+  <view class="section-title">─── 明细列表 ───</view>
+  <scroll-view scroll-y class="detail-list">
+    <view class="detail-card" wx:for="{{detailRecords}}" wx:key="date">
+      <view class="detail-left">
+        <text class="detail-date">{{item.dateFull}}</text>
+        <text class="detail-time" wx:if="{{item.hasRecord || item.start_time}}">
+          {{item.start_time || '--:--'}}→{{item.end_time || '--:--'}}
+        </text>
+        <text class="detail-time" wx:else>未打卡</text>
+      </view>
+      <view class="detail-right">
+        <text class="detail-overtime {{item.overtime_hours > 0 ? 'has' : 'none'}}">
+          {{item.overtime_hours > 0 ? '+' + item.overtime_hours + 'h' : '未加班'}}
+        </text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

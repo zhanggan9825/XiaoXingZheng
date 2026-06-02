@@ -1,0 +1,28 @@
+<view class="page">
+  <swiper class="guide-swiper" current="{{current}}" bindchange="onSwiperChange" indicator-dots="{{false}}" autoplay="{{false}}">
+    <swiper-item class="guide-item" wx:for="{{pages}}" wx:key="index">
+      <view class="guide-content">
+        <view class="guide-illustration">{{item.icon}}</view>
+        <text class="guide-title">{{item.title}}</text>
+        <text class="guide-desc">{{item.desc}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 底部指示器和按钮 -->
+  <view class="guide-footer">
+    <view class="guide-dots">
+      <view class="guide-dot {{current == 0 ? 'active' : ''}}"></view>
+      <view class="guide-dot {{current == 1 ? 'active' : ''}}"></view>
+      <view class="guide-dot {{current == 2 ? 'active' : ''}}"></view>
+    </view>
+
+    <view class="guide-actions">
+      <view class="guide-skip" bindtap="skipGuide" wx:if="{{current < 2}}">跳过</view>
+      <button class="guide-next" bindtap="nextPage">
+        <text wx:if="{{current < 2}}">下一步</text>
+        <text wx:else>开始使用 →</text>
+      </button>
+    </view>
+  </view>
+</view>

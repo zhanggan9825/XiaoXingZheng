@@ -1,0 +1,34 @@
+<view class="chart-container" style="height: {{maxHeight}}pt;">
+  <view class="chart-content" style="height: {{maxHeight}}pt;">
+    <!-- Y轴参考线 -->
+    <view class="y-grid">
+      <view class="grid-line" wx:for="{{gridLines}}" wx:key="index" style="bottom: {{item * 100}}%;">
+        <text class="y-label">{{yLabels[index]}}{{unit}}</text>
+      </view>
+    </view>
+
+    <!-- 柱体 -->
+    <view class="bars-area" wx:if="{{bars.length > 0}}">
+      <view class="bar-wrapper" wx:for="{{bars}}" wx:key="index" data-index="{{index}}" bindtap="onBarTap">
+        <view class="bar-value-label" wx:if="{{item.value > 0}}">{{item.value}}{{unit}}</view>
+        <view class="bar" style="
+          height: {{item.heightPct}}%;
+          background: {{item.color}};
+        " wx:if="{{item.hasRecord || item.value > 0}}"></view>
+        <view class="bar bar-placeholder" wx:else></view>
+      </view>
+    </view>
+
+    <!-- X轴标签 -->
+    <view class="x-axis" wx:if="{{bars.length > 0}}">
+      <view class="x-label" wx:for="{{bars}}" wx:for-index="i" wx:key="index" style="flex:1;text-align:center;">
+        {{item.label}}
+      </view>
+    </view>
+
+    <!-- 无数据 -->
+    <view class="no-data" wx:if="{{bars.length === 0 || noData}}">
+      <text>暂无数据</text>
+    </view>
+  </view>
+</view>

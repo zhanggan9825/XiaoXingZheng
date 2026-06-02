@@ -1,0 +1,57 @@
+/* ===== 全局样式 - 加班时长计算器 ===== */
+/* 色彩体系 */
+page {
+  --primary: #2C3E50;
+  --accent: #F39C12;
+  --green: #27AE60;
+  --yellow: #F1C40F;
+  --orange: #E67E22;
+  --red: #E74C3C;
+  --text-primary: #1E2A3A;
+  --text-secondary: #5A6874;
+  --text-aux: #8A99A6;
+  --divider: #E9ECEF;
+  --card-bg: #FFFFFF;
+  --page-bg: #F8F9FA;
+
+  --font-h1: 28pt;
+  --font-h2: 20pt;
+  --font-h3: 18pt;
+  --font-body1: 16pt;
+  --font-body2: 15pt;
+  --font-caption1: 14pt;
+  --font-caption2: 12pt;
+  --font-tiny: 11pt;
+
+  --radius-lg: 24pt;
+  --radius-md: 16pt;
+  --radius-sm: 12pt;
+  --radius-btn-lg: 24pt;
+  --radius-btn-sm: 20pt;
+  --radius-capsule: 20pt;
+
+  --shadow-light: 0 2pt 8pt rgba(0,0,0,0.02);
+  --shadow-hover: 0 4pt 12pt rgba(0,0,0,0.04);
+  --shadow-modal: 0 8pt 24pt rgba(0,0,0,0.12);
+
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16pt;
+  color: var(--text-primary);
+  background: var(--page-bg);
+  box-sizing: border-box;
+}
+
+view, text, scroll-view, swiper, button, input, picker {
+  box-sizing: border-box;
+}
+
+/* 深色模式：22:00-6:00 自动切换 */
+@media (prefers-color-scheme: dark) {
+  page {
+    --page-bg: #1A1A2E;
+    --card-bg: #16213E;
+    --text-primary: #E8E8E8;
+    --text-secondary: #A0A0B0;
+    --divider: #2A2A4A;
+  }
+}

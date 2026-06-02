@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <view class="top-bar-inner">
+      <navigator open-type="navigateBack" class="back-btn">‹ 返回</navigator>
+      <text class="page-title">设置</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 加班计算规则 -->
+  <view class="section-label">加班计算规则</view>
+  <view class="settings-card">
+    <view class="setting-item" bindtap="editStandardHours">
+      <text class="setting-label">标准工时</text>
+      <view class="setting-right">
+        <text class="setting-value">{{settings.standard_hours}} 小时</text>
+        <text class="setting-arrow">></text>
+      </view>
+    </view>
+    <view class="setting-divider"></view>
+    <view class="setting-item" bindtap="editThreshold">
+      <text class="setting-label">加班起点阈值</text>
+      <view class="setting-right">
+        <text class="setting-value">{{settings.overtime_threshold}} 小时</text>
+        <text class="setting-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间舍入规则 -->
+  <view class="section-label">时间舍入规则</view>
+  <view class="settings-card">
+    <view class="setting-item radio-item" bindtap="setRounding" data-rule="minute">
+      <text class="setting-label">按分钟精确</text>
+      <view class="radio {{settings.rounding_rule == 'minute' ? 'checked' : ''}}"></view>
+    </view>
+    <view class="setting-divider"></view>
+    <view class="setting-item radio-item" bindtap="setRounding" data-rule="half_hour">
+      <text class="setting-label">按半小时取整（向上）</text>
+      <view class="radio {{settings.rounding_rule == 'half_hour' ? 'checked' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 午休默认 -->
+  <view class="section-label">午休默认</view>
+  <view class="settings-card">
+    <view class="setting-item">
+      <text class="setting-label">扣除午休</text>
+      <switch class="setting-switch" checked="{{settings.lunch_enabled == 1}}" bindchange="toggleLunchDefault" color="#2C3E50" />
+    </view>
+    <view class="setting-divider"></view>
+    <view class="setting-item" bindtap="editLunchDefault">
+      <text class="setting-label">默认扣除时长</text>
+      <view class="setting-right">
+        <text class="setting-value">{{settings.lunch_default}} 小时</text>
+        <text class="setting-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预览卡片 -->
+  <view class="preview-card">
+    <text class="preview-title">📋 预览示例</text>
+    <text class="preview-text">
+      09:00 上班 → 18:30 下班，午休 {{settings.lunch_default}}h{{settings.lunch_enabled ? '' : '（不扣除）'}}
+    </text>
+    <text class="preview-result">
+      → 工作时长 {{previewWorkHours}}h → 加班 {{previewOvertime}}h{{settings.overtime_threshold > 0 ? '（未达阈值' + settings.overtime_threshold + 'h）' : ''}}
+    </text>
+  </view>
+</view>

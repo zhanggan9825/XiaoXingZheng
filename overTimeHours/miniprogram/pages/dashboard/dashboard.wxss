@@ -1,0 +1,151 @@
+.page {
+  padding: 0 16pt;
+  padding-top: 88pt;
+  min-height: 100vh;
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88pt;
+  background: #fff;
+  box-shadow: 0 2pt 8pt rgba(0,0,0,0.02);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.top-bar-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12pt 16pt 8pt;
+}
+.back-btn {
+  font-size: 16pt;
+  color: var(--text-secondary);
+}
+.page-title {
+  font-size: 18pt;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.top-actions {
+  display: flex;
+  gap: 8pt;
+}
+.top-btn {
+  font-size: 14pt;
+  color: var(--text-secondary);
+  padding: 4pt 10pt;
+}
+
+/* 指标卡片 */
+.stats-cards {
+  display: flex;
+  gap: 12pt;
+  margin-bottom: 16pt;
+}
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 16pt 8pt;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4pt;
+}
+.stat-value {
+  font-size: 28pt;
+  font-weight: 700;
+  color: var(--primary);
+}
+.stat-label {
+  font-size: 14pt;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.stat-desc {
+  font-size: 11pt;
+  color: var(--text-aux);
+}
+
+/* 周期切换 */
+.period-tabs {
+  display: flex;
+  gap: 8pt;
+  margin-bottom: 12pt;
+}
+.period-tab {
+  height: 40pt;
+  line-height: 40pt;
+  padding: 0 20pt;
+  border-radius: 20pt;
+  font-size: 14pt;
+  color: var(--text-secondary);
+  background: #fff;
+}
+.period-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 图表卡片 */
+.chart-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 16pt;
+  margin-bottom: 12pt;
+}
+
+/* 明细 */
+.section-title {
+  text-align: center;
+  font-size: 13pt;
+  color: var(--text-aux);
+  padding: 8pt 0;
+}
+.detail-list {
+  max-height: 400pt;
+  padding-bottom: 32pt;
+}
+.detail-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 12pt 16pt;
+  margin-bottom: 8pt;
+  min-height: 68pt;
+}
+.detail-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+}
+.detail-date {
+  font-size: 15pt;
+  color: var(--text-primary);
+}
+.detail-time {
+  font-size: 13pt;
+  color: var(--text-secondary);
+}
+.detail-right {
+  text-align: right;
+}
+.detail-overtime {
+  font-size: 16pt;
+  font-weight: 600;
+}
+.detail-overtime.has {
+  color: var(--accent);
+}
+.detail-overtime.none {
+  color: var(--text-aux);
+  font-weight: 400;
+}

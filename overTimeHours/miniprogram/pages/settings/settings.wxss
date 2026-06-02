@@ -1,0 +1,137 @@
+.page {
+  padding: 0 16pt;
+  padding-top: 88pt;
+  min-height: 100vh;
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88pt;
+  background: #fff;
+  box-shadow: 0 2pt 8pt rgba(0,0,0,0.02);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.top-bar-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12pt 16pt 8pt;
+}
+.back-btn {
+  font-size: 16pt;
+  color: var(--text-secondary);
+}
+.page-title {
+  font-size: 18pt;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.placeholder {
+  width: 40pt;
+}
+
+.section-label {
+  font-size: 13pt;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 24pt;
+  margin-bottom: 8pt;
+  padding-left: 4pt;
+}
+
+.settings-card {
+  background: #fff;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56pt;
+  padding: 0 16pt;
+}
+.setting-label {
+  font-size: 15pt;
+  color: var(--text-primary);
+}
+.setting-right {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+}
+.setting-value {
+  font-size: 14pt;
+  color: var(--text-secondary);
+}
+.setting-arrow {
+  font-size: 14pt;
+  color: var(--text-aux);
+}
+.setting-divider {
+  height: 0.5pt;
+  margin-left: 16pt;
+  background: #E9ECEF;
+}
+
+/* 单选 */
+.radio-item {
+  cursor: pointer;
+}
+.radio {
+  width: 20pt;
+  height: 20pt;
+  border-radius: 50%;
+  border: 2pt solid var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.radio.checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.radio.checked::after {
+  content: '';
+  width: 8pt;
+  height: 8pt;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* 开关 */
+.setting-switch {
+  transform: scale(0.8);
+}
+
+/* 预览 */
+.preview-card {
+  background: #F1F3F5;
+  border-radius: var(--radius-sm);
+  padding: 12pt;
+  margin-top: 24pt;
+  margin-bottom: 32pt;
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+}
+.preview-title {
+  font-size: 14pt;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.preview-text {
+  font-size: 13pt;
+  color: var(--text-secondary);
+}
+.preview-result {
+  font-size: 13pt;
+  color: var(--primary);
+  font-weight: 500;
+}

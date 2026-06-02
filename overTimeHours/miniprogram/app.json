@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/dashboard/dashboard",
+    "pages/settings/settings",
+    "pages/export/export",
+    "pages/guide/guide"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F8F9FA",
+    "backgroundTextStyle": "dark"
+  },
+  "usingComponents": {
+    "bar-chart": "/components/bar-chart/bar-chart"
+  },
+  "sitemapLocation": "sitemap.json"
+}

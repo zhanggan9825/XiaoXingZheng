@@ -1,0 +1,37 @@
+<view class="page">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <view class="top-bar-inner">
+      <navigator open-type="navigateBack" class="back-btn">‹ 返回</navigator>
+      <text class="page-title">分享加班报告</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 报告预览区域 -->
+  <view class="report-preview">
+    <canvas canvas-id="reportCanvas" class="report-canvas"></canvas>
+  </view>
+
+  <!-- 隐藏敏感数据 -->
+  <view class="option-card">
+    <text class="option-label">隐藏敏感数据</text>
+    <switch class="option-switch" checked="{{hideSensitive}}" bindchange="toggleSensitive" color="#2C3E50" />
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-row">
+    <button class="action-btn primary" bindtap="saveImage">💾 保存图片</button>
+    <button class="action-btn secondary" bindtap="exportCSV">📊 导出Excel/CSV</button>
+  </view>
+
+  <!-- 报告设置 -->
+  <view class="report-settings">
+    <view class="section-label">报告范围</view>
+    <view class="period-tabs">
+      <view class="period-tab {{reportPeriod == 'week' ? 'active' : ''}}" bindtap="setReportPeriod" data-period="week">本周</view>
+      <view class="period-tab {{reportPeriod == 'month' ? 'active' : ''}}" bindtap="setReportPeriod" data-period="month">本月</view>
+      <view class="period-tab {{reportPeriod == 'all' ? 'active' : ''}}" bindtap="setReportPeriod" data-period="all">全部</view>
+    </view>
+  </view>
+</view>

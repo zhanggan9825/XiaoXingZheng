@@ -1,0 +1,125 @@
+.page {
+  padding: 0 16pt;
+  padding-top: 88pt;
+  min-height: 100vh;
+}
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88pt;
+  background: #fff;
+  box-shadow: 0 2pt 8pt rgba(0,0,0,0.02);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+.top-bar-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12pt 16pt 8pt;
+}
+.back-btn {
+  font-size: 16pt;
+  color: var(--text-secondary);
+}
+.page-title {
+  font-size: 18pt;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.placeholder {
+  width: 40pt;
+}
+
+/* 报告预览 */
+.report-preview {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 12pt;
+  margin-bottom: 12pt;
+  box-shadow: var(--shadow-light);
+  display: flex;
+  justify-content: center;
+}
+.report-canvas {
+  width: 375pt;
+  height: 500pt;
+  border-radius: 8pt;
+}
+
+/* 选项 */
+.option-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 12pt 16pt;
+  margin-bottom: 16pt;
+}
+.option-label {
+  font-size: 15pt;
+  color: var(--text-primary);
+}
+.option-switch {
+  transform: scale(0.8);
+}
+
+/* 按钮 */
+.action-row {
+  display: flex;
+  gap: 12pt;
+  margin-bottom: 16pt;
+}
+.action-btn {
+  flex: 1;
+  height: 48pt;
+  line-height: 48pt;
+  border-radius: var(--radius-btn-lg);
+  font-size: 15pt;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+}
+.action-btn.primary {
+  background: var(--primary);
+  color: #fff;
+}
+.action-btn.secondary {
+  background: #F1F3F5;
+  color: var(--text-primary);
+}
+
+/* 报告设置 */
+.report-settings {
+  margin-bottom: 32pt;
+}
+.section-label {
+  font-size: 13pt;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8pt;
+  padding-left: 4pt;
+}
+.period-tabs {
+  display: flex;
+  gap: 8pt;
+}
+.period-tab {
+  height: 40pt;
+  line-height: 40pt;
+  padding: 0 20pt;
+  border-radius: 20pt;
+  font-size: 14pt;
+  color: var(--text-secondary);
+  background: #fff;
+}
+.period-tab.active {
+  background: var(--primary);
+  color: #fff;
+}

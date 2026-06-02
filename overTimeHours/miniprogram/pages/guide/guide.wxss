@@ -1,0 +1,93 @@
+.page {
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.guide-swiper {
+  flex: 1;
+  width: 100%;
+}
+.guide-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guide-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 32pt;
+  gap: 16pt;
+}
+.guide-illustration {
+  width: 200pt;
+  height: 200pt;
+  margin-top: 120pt;
+  font-size: 100pt;
+  text-align: center;
+  line-height: 200pt;
+}
+.guide-title {
+  font-size: 24pt;
+  font-weight: 600;
+  color: #1E2A3A;
+  text-align: center;
+}
+.guide-desc {
+  font-size: 16pt;
+  color: #5A6874;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 底部 */
+.guide-footer {
+  padding: 24pt 32pt 48pt;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24pt;
+}
+.guide-dots {
+  display: flex;
+  gap: 8pt;
+}
+.guide-dot {
+  width: 8pt;
+  height: 8pt;
+  border-radius: 4pt;
+  background: #E9ECEF;
+  transition: width 0.3s;
+}
+.guide-dot.active {
+  width: 24pt;
+  background: #2C3E50;
+}
+.guide-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16pt;
+}
+.guide-skip {
+  font-size: 16pt;
+  color: #8A99A6;
+  padding: 8pt 16pt;
+}
+.guide-next {
+  width: 240pt;
+  height: 48pt;
+  line-height: 48pt;
+  background: #2C3E50;
+  border-radius: 24pt;
+  color: #fff;
+  font-size: 16pt;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+}
